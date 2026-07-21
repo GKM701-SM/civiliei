@@ -1,0 +1,19 @@
+PUBLIC FRONTEND:
+1.home: Dynamic hero section with current club announcements, a welcome message
+2.about us :describe vision and mission
+3.events
+4.gallery
+5.awards
+6.panel
+7.join us:a public form for collecting details of students:name,class,photo,year,class,div,gender,starting year,graduation year,signature(jpeg),fathers name,dob,age,address,pin,state,country,mobile,email
+8.ANNOCEMENT
+9.FOOTER:include contact details and social media acccounts
+10.SLIDING PHOTOS OF RECENT ACTIVITIES
+11.add necessary disclaimers
+
+HIDDEN ADMIN PANEL:
+ABLE TO MODIFY/UPDATES/ADD PHOTO/POST ANNOCEMNT IN THE ABOVE PUBLIC FRONTEND
+it should not be visible for public 
+needs authentication to enter
+
+needs to look professional with logo:saved in logo.jpeg
