@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
 // @desc    Create an announcement
 // @access  Private (Admin)
 router.post('/', auth, async (req, res) => {
-  const { title, content, isImportant } = req.body;
+  const { title, content, isImportant, registrationLink } = req.body;
 
   if (!title || !content) {
     return res.status(400).json({ msg: 'Please enter all required fields' });
@@ -30,7 +30,8 @@ router.post('/', auth, async (req, res) => {
     const newAnnouncement = new Announcement({
       title,
       content,
-      isImportant: isImportant || false
+      isImportant: isImportant || false,
+      registrationLink: registrationLink || ''
     });
 
     const announcement = await newAnnouncement.save();
@@ -45,7 +46,7 @@ router.post('/', auth, async (req, res) => {
 // @desc    Update an announcement
 // @access  Private (Admin)
 router.put('/:id', auth, async (req, res) => {
-  const { title, content, isImportant, date } = req.body;
+  const { title, content, isImportant, date, registrationLink } = req.body;
 
   try {
     let announcement = await Announcement.findById(req.params.id);
@@ -58,6 +59,7 @@ router.put('/:id', auth, async (req, res) => {
     if (content !== undefined) announcement.content = content;
     if (isImportant !== undefined) announcement.isImportant = isImportant;
     if (date !== undefined) announcement.date = date;
+    if (registrationLink !== undefined) announcement.registrationLink = registrationLink;
 
     await announcement.save();
     res.json(announcement);

@@ -84,7 +84,7 @@ const Header = () => {
           <div className="logo-fallback" style={{ display: 'none' }}>IEI</div>
           <div className="logo-text">
             <span>IE(I) Portal</span>
-            <span className="logo-sub">Student Chapter</span>
+            <span className="logo-sub">Civil Chapter</span>
           </div>
         </Link>
 
@@ -122,9 +122,9 @@ const Header = () => {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/join" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMobileMenu}>
+              <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" className="nav-link" onClick={closeMobileMenu}>
                 Join Us
-              </NavLink>
+              </a>
             </li>
           </ul>
         </nav>

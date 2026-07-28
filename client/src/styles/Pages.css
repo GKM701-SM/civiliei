@@ -114,8 +114,13 @@
   box-shadow: var(--shadow-glow);
 }
 
-.slider-arrow.prev { left: 20px; }
-.slider-arrow.next { right: 20px; }
+.slider-arrow.prev {
+  left: 20px;
+}
+
+.slider-arrow.next {
+  right: 20px;
+}
 
 /* Announcement Ticker/Notice Board */
 .notice-board-section {
@@ -175,8 +180,13 @@
 }
 
 @keyframes ticker {
-  0% { transform: translate3d(100%, 0, 0); }
-  100% { transform: translate3d(-100%, 0, 0); }
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
 }
 
 /* Home Announcements & Welcome */
@@ -270,6 +280,35 @@
   font-weight: 500;
 }
 
+/* Chapter Milestones Section */
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.milestone-item {
+  padding: 20px;
+}
+
+.milestone-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-family: var(--font-title);
+  color: var(--primary);
+  transition: color var(--transition-normal);
+}
+
+[data-theme="dark"] .milestone-number {
+  color: var(--text-light);
+}
+
+.milestone-label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* ABOUT US STYLES */
 .about-mission-vision {
   display: grid;
@@ -278,7 +317,8 @@
   margin-top: 40px;
 }
 
-.mission-card, .vision-card {
+.mission-card,
+.vision-card {
   background: var(--bg-card);
   padding: 40px;
   border-radius: var(--radius-lg);
@@ -305,18 +345,21 @@
   color: var(--accent);
 }
 
-.mission-card h3, .vision-card h3 {
+.mission-card h3,
+.vision-card h3 {
   font-family: var(--font-title);
   font-size: 1.6rem;
   color: var(--primary);
   margin-bottom: 15px;
 }
 
-[data-theme="dark"] .mission-card h3, [data-theme="dark"] .vision-card h3 {
+[data-theme="dark"] .mission-card h3,
+[data-theme="dark"] .vision-card h3 {
   color: var(--text-light);
 }
 
-.mission-card p, .vision-card p {
+.mission-card p,
+.vision-card p {
   color: var(--text-muted);
 }
 
@@ -415,13 +458,15 @@
   border: 1px solid var(--border-color);
 }
 
-.filter-btn.active, .filter-btn:hover {
+.filter-btn.active,
+.filter-btn:hover {
   background: var(--primary);
   color: var(--text-light);
   border-color: var(--primary);
 }
 
-[data-theme="dark"] .filter-btn.active, [data-theme="dark"] .filter-btn:hover {
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .filter-btn:hover {
   background: var(--accent);
   color: var(--primary-dark);
   border-color: var(--accent);
@@ -690,8 +735,8 @@
   color: var(--text-light);
 }
 
-.form-group input, 
-.form-group select, 
+.form-group input,
+.form-group select,
 .form-group textarea {
   padding: 12px;
   border: 1px solid var(--border-color);
@@ -703,8 +748,8 @@
   transition: all var(--transition-fast);
 }
 
-.form-group input:focus, 
-.form-group select:focus, 
+.form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
@@ -811,22 +856,25 @@
 
 /* Responsive elements */
 @media (max-width: 768px) {
-  .home-welcome-grid, .about-mission-vision, .join-form-grid {
+
+  .home-welcome-grid,
+  .about-mission-vision,
+  .join-form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .slide-content h2 {
     font-size: 2.2rem;
   }
-  
+
   .slide-content p {
     font-size: 1rem;
   }
-  
+
   .hero-slider-container {
     height: 400px;
   }
-  
+
   .join-container {
     padding: 20px;
   }

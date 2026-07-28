@@ -16,6 +16,9 @@ const AnnouncementSchema = new mongoose.Schema({
   date: {
     type: Date,
     default: Date.now
+  },
+  registrationLink: {
+    type: String
   }
 }, { timestamps: true });
 

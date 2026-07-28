@@ -19,6 +19,9 @@ const EventSchema = new mongoose.Schema({
   },
   image: {
     type: String
+  },
+  registrationLink: {
+    type: String
   }
 }, { timestamps: true });
 

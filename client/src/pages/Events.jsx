@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Search } from 'lucide-react';
+import { Calendar, MapPin, Search, ExternalLink } from 'lucide-react';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const DEFAULT_EVENTS = [
   {
@@ -37,7 +38,7 @@ const Events = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/events');
+        const res = await fetch(`${API_BASE}/api/events`);
         const data = await res.json();
         
         if (data && data.length > 0) {
@@ -119,7 +120,7 @@ const Events = () => {
           <div className="events-grid">
             {filteredEvents.map((event) => {
               const imageSrc = event.image 
-                ? (event.image.startsWith('http') ? event.image : `http://localhost:5000${event.image}`)
+                ? (event.image.startsWith('http') ? event.image : `${API_BASE}${event.image}`)
                 : 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=80';
               
               return (
@@ -150,6 +151,19 @@ const Events = () => {
                       </span>
                     </div>
                     <p className="event-desc">{event.description}</p>
+                    {event.registrationLink && (
+                      <div style={{ marginTop: '15px' }}>
+                        <a 
+                          href={event.registrationLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn btn-accent"
+                          style={{ width: '100%', justifyContent: 'center' }}
+                        >
+                          Register Now <ExternalLink size={16} />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               );

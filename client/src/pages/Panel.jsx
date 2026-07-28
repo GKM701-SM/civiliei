@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Mail } from 'lucide-react';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const DEFAULT_PANEL = [
   {
@@ -40,7 +41,7 @@ const Panel = () => {
   useEffect(() => {
     const fetchPanel = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/panel');
+        const res = await fetch(`${API_BASE}/api/panel`);
         const data = await res.json();
         
         if (data && data.length > 0) {
@@ -83,7 +84,7 @@ const Panel = () => {
           <div className="panel-grid">
             {members.map((member) => {
               const imageSrc = member.image 
-                ? (member.image.startsWith('http') ? member.image : `http://localhost:5000${member.image}`)
+                ? (member.image.startsWith('http') ? member.image : `${API_BASE}${member.image}`)
                 : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80'; // generic avatar placeholder
               
               return (

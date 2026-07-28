@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import HeroSlider from '../components/HeroSlider';
 import AnnouncementTicker from '../components/AnnouncementTicker';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const Home = () => {
   const [announcements, setAnnouncements] = useState([]);
@@ -13,11 +14,11 @@ const Home = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const annRes = await fetch('http://localhost:5000/api/announcements');
+        const annRes = await fetch(`${API_BASE}/api/announcements`);
         const annData = await annRes.json();
         setAnnouncements(annData.slice(0, 5)); // Show latest 5
 
-        const evRes = await fetch('http://localhost:5000/api/events');
+        const evRes = await fetch(`${API_BASE}/api/events`);
         const evData = await evRes.json();
         setEvents(evData);
       } catch (err) {
@@ -58,9 +59,9 @@ const Home = () => {
               <Link to="/about" className="btn btn-primary">
                 Read Vision & Mission
               </Link>
-              <Link to="/join" className="btn btn-outline">
+              <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 Register Now <ArrowRight size={16} />
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -83,6 +84,19 @@ const Home = () => {
                   <div key={ann._id} className={`announcement-item ${ann.isImportant ? 'important' : ''}`}>
                     <h4>{ann.title}</h4>
                     <p>{ann.content}</p>
+                    {ann.registrationLink && (
+                      <div style={{ marginTop: '8px' }}>
+                        <a 
+                          href={ann.registrationLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn btn-accent" 
+                          style={{ padding: '4px 12px', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                        >
+                          Registration Link ↗
+                        </a>
+                      </div>
+                    )}
                     <div className="announcement-date">
                       {new Date(ann.date).toLocaleDateString('en-US', {
                         month: 'short',
@@ -100,37 +114,37 @@ const Home = () => {
       </section>
 
       {/* Chapter Key Stats Section */}
-      {/*<section className="section-padding" style={{ background: 'var(--bg-card)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+      <section className="section-padding" style={{ background: 'var(--bg-card)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
         <div className="container text-center">
           <h2 className="section-title">Chapter Milestones</h2>
           <p className="section-subtitle">
             A glance at our accomplishments and active contribution to engineering education.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '30px', marginTop: '40px' }}>
-            <div style={{ padding: '20px' }}>
+          <div className="milestones-grid">
+            <div className="milestone-item">
               <Users size={48} style={{ color: 'var(--accent)', marginBottom: '15px' }} />
-              <div style={{ fontSize: '2.5rem', fontWeight: '800', fontFamily: 'var(--font-title)', color: 'var(--primary)' }}>500+</div>
-              <div style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Active Members</div>
+              <div className="milestone-number">500+</div>
+              <div className="milestone-label">Active Members</div>
             </div>
-            <div style={{ padding: '20px' }}>
+            <div className="milestone-item">
               <Calendar size={48} style={{ color: 'var(--accent)', marginBottom: '15px' }} />
-              <div style={{ fontSize: '2.5rem', fontWeight: '800', fontFamily: 'var(--font-title)', color: 'var(--primary)' }}>25+</div>
-              <div style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Workshops & Events</div>
+              <div className="milestone-number">25+</div>
+              <div className="milestone-label">Workshops & Events</div>
             </div>
-            <div style={{ padding: '20px' }}>
+            <div className="milestone-item">
               <Award size={48} style={{ color: 'var(--accent)', marginBottom: '15px' }} />
-              <div style={{ fontSize: '2.5rem', fontWeight: '800', fontFamily: 'var(--font-title)', color: 'var(--primary)' }}>12+</div>
-              <div style={{ fontWeight: '600', color: 'var(--text-muted)' }}>National Awards</div>
+              <div className="milestone-number">12+</div>
+              <div className="milestone-label">National Awards</div>
             </div>
-            <div style={{ padding: '20px' }}>
+            <div className="milestone-item">
               <BookOpen size={48} style={{ color: 'var(--accent)', marginBottom: '15px' }} />
-              <div style={{ fontSize: '2.5rem', fontWeight: '800', fontFamily: 'var(--font-title)', color: 'var(--primary)' }}>5+</div>
-              <div style={{ fontWeight: '600', color: 'var(--text-muted)' }}>Technical Panels</div>
+              <div className="milestone-number">5+</div>
+              <div className="milestone-label">Technical Panels</div>
             </div>
           </div>
         </div>
-      </section>*/}
+      </section>
 
       {/* Action banner */}
       <section className="section-padding container text-center">
@@ -141,9 +155,9 @@ const Home = () => {
           <p style={{ maxWidth: '600px', margin: '0 auto 30px auto', color: 'rgba(255, 255, 255, 0.8)' }}>
             Join our IE(I) chapter today and collaborate on real-world projects, workshops, and build solid credentials.
           </p>
-          <Link to="/join" className="btn btn-accent">
+          <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" className="btn btn-accent">
             Apply Online for Membership
-          </Link>
+          </a>
         </div>
       </section>
     </div>

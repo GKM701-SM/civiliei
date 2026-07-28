@@ -44,7 +44,7 @@ const Footer = () => {
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/awards">Awards</Link></li>
             <li><Link to="/panel">Chapter Panel</Link></li>
-            <li><Link to="/join">Join Us</Link></li>
+            <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Join Us</a></li>
           </ul>
         </div>
 
@@ -76,8 +76,7 @@ const Footer = () => {
         <div className="disclaimer-text">
           <strong>Disclaimer:</strong> This is a student-run chapter website. The contents, views, and activities 
           displayed here belong to the student body and do not necessarily reflect the official stances of the 
-          central Institution of Engineers (India) headquarters. All student details collected in the 'Join Us' 
-          portal are stored securely for recruitment purposes only.
+          central Institution of Engineers (India) headquarters.
         </div>
       </div>
     </footer>

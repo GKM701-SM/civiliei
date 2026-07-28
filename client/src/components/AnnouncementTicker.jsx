@@ -7,13 +7,14 @@ const AnnouncementTicker = ({ announcements }) => {
   const getTickerText = () => {
     if (!announcements || announcements.length === 0) {
       return [
-        { id: 1, text: "Welcome to the new IE(I) Student Chapter Portal! Submit registrations via the 'Join Us' page." },
+        { id: 1, text: "Welcome to the new IE(I) Student Chapter Portal! Click 'Join Us' to register.", registrationLink: "https://www.google.com" },
         { id: 2, text: "Upcoming Orientation Program scheduled for next Monday. All registered students please attend." }
       ];
     }
     return announcements.map((ann) => ({
       id: ann._id,
-      text: `${ann.title} - ${ann.content}`
+      text: `${ann.title} - ${ann.content}`,
+      registrationLink: ann.registrationLink
     }));
   };
 
@@ -32,6 +33,16 @@ const AnnouncementTicker = ({ announcements }) => {
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <span key={`${item.id}-${idx}`}>
                 {item.text}
+                {item.registrationLink && (
+                  <a 
+                    href={item.registrationLink} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    style={{ marginLeft: '8px', color: '#ffdd00', textDecoration: 'underline', fontWeight: 'bold' }}
+                  >
+                    [Register Here ↗]
+                  </a>
+                )}
               </span>
             ))}
           </div>

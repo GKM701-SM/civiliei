@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const DEFAULT_SLIDES = [
   {
@@ -41,7 +42,7 @@ const HeroSlider = ({ customEvents }) => {
           id: event._id,
           title: event.title,
           description: event.description.length > 120 ? `${event.description.substring(0, 120)}...` : event.description,
-          image: `http://localhost:5000${event.image}`,
+          image: `${API_BASE}${event.image}`,
           link: '/events'
         }));
       
@@ -90,9 +91,9 @@ const HeroSlider = ({ customEvents }) => {
                   <Link to={slide.link} className="btn btn-accent">
                     Explore Details
                   </Link>
-                  <Link to="/join" className="btn btn-outline" style={{ borderColor: 'var(--text-light)', color: 'var(--text-light)' }}>
+                  <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ borderColor: 'var(--text-light)', color: 'var(--text-light)' }}>
                     Join Our Chapter
-                  </Link>
+                  </a>
                 </div>
               </div>
             </>

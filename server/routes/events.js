@@ -23,7 +23,7 @@ router.get('/', async (req, res) => {
 // @desc    Create an event with a photo
 // @access  Private (Admin)
 router.post('/', [auth, upload.single('image')], async (req, res) => {
-  const { title, description, date, location } = req.body;
+  const { title, description, date, location, registrationLink } = req.body;
 
   if (!title || !description || !date || !location) {
     // If an image was uploaded, delete it because the request is invalid
@@ -41,7 +41,8 @@ router.post('/', [auth, upload.single('image')], async (req, res) => {
       description,
       date,
       location,
-      image: imagePath
+      image: imagePath,
+      registrationLink: registrationLink || ''
     });
 
     const event = await newEvent.save();
@@ -59,7 +60,7 @@ router.post('/', [auth, upload.single('image')], async (req, res) => {
 // @desc    Update an event (with optional photo replacement)
 // @access  Private (Admin)
 router.put('/:id', [auth, upload.single('image')], async (req, res) => {
-  const { title, description, date, location } = req.body;
+  const { title, description, date, location, registrationLink } = req.body;
 
   try {
     let event = await Event.findById(req.params.id);
@@ -75,6 +76,7 @@ router.put('/:id', [auth, upload.single('image')], async (req, res) => {
     if (description !== undefined) event.description = description;
     if (date !== undefined) event.date = date;
     if (location !== undefined) event.location = location;
+    if (registrationLink !== undefined) event.registrationLink = registrationLink;
 
     // Handle image update
     if (req.file) {

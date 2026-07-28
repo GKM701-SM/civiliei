@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Award as AwardIcon, Calendar, Trophy } from 'lucide-react';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const DEFAULT_AWARDS = [
   {
@@ -28,7 +29,7 @@ const Awards = () => {
   useEffect(() => {
     const fetchAwards = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/awards');
+        const res = await fetch(`${API_BASE}/api/awards`);
         const data = await res.json();
         
         if (data && data.length > 0) {
@@ -71,7 +72,7 @@ const Awards = () => {
           <div className="awards-grid">
             {awards.map((award) => {
               const imageSrc = award.image 
-                ? (award.image.startsWith('http') ? award.image : `http://localhost:5000${award.image}`)
+                ? (award.image.startsWith('http') ? award.image : `${API_BASE}${award.image}`)
                 : null;
               
               return (

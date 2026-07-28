@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Plus, Edit2, Trash2, Check, X, Eye, 
-  Megaphone, Calendar, Image, Award, Users, FileText, 
-  TrendingUp, Download, LogOut 
+  Plus, Edit2, Trash2, X, 
+  Megaphone, Calendar, Image, Award, Users, 
+  LogOut 
 } from 'lucide-react';
 import '../styles/Admin.css';
+import API_BASE from '../config/api';
 
 const AdminDashboard = () => {
-  const [activeTab, setActiveTab] = useState('applications');
+  const [activeTab, setActiveTab] = useState('announcements');
   const navigate = useNavigate();
   const token = localStorage.getItem('token');
 
   // Database lists
-  const [applications, setApplications] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
   const [events, setEvents] = useState([]);
   const [gallery, setGallery] = useState([]);
@@ -23,16 +23,13 @@ const AdminDashboard = () => {
   // Loading States
   const [loading, setLoading] = useState(true);
 
-  // Modal Open/Close & Form States
-  const [selectedApplication, setSelectedApplication] = useState(null);
-  
   // Announcements Forms
   const [announcementModal, setAnnouncementModal] = useState({ isOpen: false, editId: null });
-  const [annForm, setAnnForm] = useState({ title: '', content: '', isImportant: false });
+  const [annForm, setAnnForm] = useState({ title: '', content: '', isImportant: false, registrationLink: '' });
 
   // Events Forms
   const [eventModal, setEventModal] = useState({ isOpen: false });
-  const [eventForm, setEventForm] = useState({ title: '', description: '', date: '', location: '' });
+  const [eventForm, setEventForm] = useState({ title: '', description: '', date: '', location: '', registrationLink: '' });
   const [eventImageFile, setEventImageFile] = useState(null);
 
   // Gallery Forms
@@ -59,7 +56,7 @@ const AdminDashboard = () => {
 
     const verifyAndFetch = async () => {
       try {
-        const verifyRes = await fetch('http://localhost:5000/api/auth/verify', {
+        const verifyRes = await fetch(`${API_BASE}/api/auth/verify`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         
@@ -84,29 +81,23 @@ const AdminDashboard = () => {
 
   const refreshAllData = async () => {
     try {
-      const headers = { 'Authorization': `Bearer ${token}` };
-      
-      const appRes = await fetch('http://localhost:5000/api/join', { headers });
-      const apps = await appRes.json();
-      setApplications(apps);
-
-      const annRes = await fetch('http://localhost:5000/api/announcements');
+      const annRes = await fetch(`${API_BASE}/api/announcements`);
       const anns = await annRes.json();
       setAnnouncements(anns);
 
-      const evRes = await fetch('http://localhost:5000/api/events');
+      const evRes = await fetch(`${API_BASE}/api/events`);
       const evs = await evRes.json();
       setEvents(evs);
 
-      const galRes = await fetch('http://localhost:5000/api/gallery');
+      const galRes = await fetch(`${API_BASE}/api/gallery`);
       const gals = await galRes.json();
       setGallery(gals);
 
-      const awRes = await fetch('http://localhost:5000/api/awards');
+      const awRes = await fetch(`${API_BASE}/api/awards`);
       const aws = await awRes.json();
       setAwards(aws);
 
-      const panRes = await fetch('http://localhost:5000/api/panel');
+      const panRes = await fetch(`${API_BASE}/api/panel`);
       const pans = await panRes.json();
       setPanelMembers(pans);
     } catch (err) {
@@ -120,50 +111,12 @@ const AdminDashboard = () => {
     navigate('/');
   };
 
-  /* STUDENT APPLICATIONS ACTIONS */
-  const handleAppStatus = async (id, status) => {
-    try {
-      const res = await fetch(`http://localhost:5000/api/join/${id}/status`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ status })
-      });
-      if (res.ok) {
-        setApplications(prev => prev.map(app => app._id === id ? { ...app, status } : app));
-        if (selectedApplication && selectedApplication._id === id) {
-          setSelectedApplication(prev => ({ ...prev, status }));
-        }
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const handleDeleteApplication = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this student registration record?")) return;
-    try {
-      const res = await fetch(`http://localhost:5000/api/join/${id}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if (res.ok) {
-        setApplications(prev => prev.filter(app => app._id !== id));
-        setSelectedApplication(null);
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
   /* ANNOUNCEMENTS CRUD */
   const handleAnnouncementSubmit = async (e) => {
     e.preventDefault();
     const url = announcementModal.editId 
-      ? `http://localhost:5000/api/announcements/${announcementModal.editId}`
-      : 'http://localhost:5000/api/announcements';
+      ? `${API_BASE}/api/announcements/${announcementModal.editId}`
+      : `${API_BASE}/api/announcements`;
     const method = announcementModal.editId ? 'PUT' : 'POST';
 
     try {
@@ -177,7 +130,7 @@ const AdminDashboard = () => {
       });
 
       if (res.ok) {
-        setAnnForm({ title: '', content: '', isImportant: false });
+        setAnnForm({ title: '', content: '', isImportant: false, registrationLink: '' });
         setAnnouncementModal({ isOpen: false, editId: null });
         refreshAllData();
       }
@@ -187,14 +140,19 @@ const AdminDashboard = () => {
   };
 
   const handleEditAnnouncement = (ann) => {
-    setAnnForm({ title: ann.title, content: ann.content, isImportant: ann.isImportant });
+    setAnnForm({ 
+      title: ann.title, 
+      content: ann.content, 
+      isImportant: ann.isImportant,
+      registrationLink: ann.registrationLink || ''
+    });
     setAnnouncementModal({ isOpen: true, editId: ann._id });
   };
 
   const handleDeleteAnnouncement = async (id) => {
     if (!window.confirm("Delete announcement?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/announcements/${id}`, {
+      const res = await fetch(`${API_BASE}/api/announcements/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -212,18 +170,21 @@ const AdminDashboard = () => {
     formData.append('description', eventForm.description);
     formData.append('location', eventForm.location);
     formData.append('date', eventForm.date);
+    if (eventForm.registrationLink) {
+      formData.append('registrationLink', eventForm.registrationLink);
+    }
     if (eventImageFile) {
       formData.append('image', eventImageFile);
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/events', {
+      const res = await fetch(`${API_BASE}/api/events`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
       });
       if (res.ok) {
-        setEventForm({ title: '', description: '', location: '', date: '' });
+        setEventForm({ title: '', description: '', location: '', date: '', registrationLink: '' });
         setEventImageFile(null);
         setEventModal({ isOpen: false });
         refreshAllData();
@@ -236,7 +197,7 @@ const AdminDashboard = () => {
   const handleDeleteEvent = async (id) => {
     if (!window.confirm("Delete event?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/events/${id}`, {
+      const res = await fetch(`${API_BASE}/api/events/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -259,7 +220,7 @@ const AdminDashboard = () => {
     formData.append('image', galleryImageFile);
 
     try {
-      const res = await fetch('http://localhost:5000/api/gallery', {
+      const res = await fetch(`${API_BASE}/api/gallery`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -278,7 +239,7 @@ const AdminDashboard = () => {
   const handleDeleteGallery = async (id) => {
     if (!window.confirm("Delete gallery photo?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/gallery/${id}`, {
+      const res = await fetch(`${API_BASE}/api/gallery/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -292,8 +253,8 @@ const AdminDashboard = () => {
   const handlePanelSubmit = async (e) => {
     e.preventDefault();
     const url = panelModal.editId 
-      ? `http://localhost:5000/api/panel/${panelModal.editId}`
-      : 'http://localhost:5000/api/panel';
+      ? `${API_BASE}/api/panel/${panelModal.editId}`
+      : `${API_BASE}/api/panel`;
     const method = panelModal.editId ? 'PUT' : 'POST';
 
     const formData = new FormData();
@@ -329,7 +290,7 @@ const AdminDashboard = () => {
   const handleDeletePanel = async (id) => {
     if (!window.confirm("Delete panel member?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/panel/${id}`, {
+      const res = await fetch(`${API_BASE}/api/panel/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -352,7 +313,7 @@ const AdminDashboard = () => {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/awards', {
+      const res = await fetch(`${API_BASE}/api/awards`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -371,7 +332,7 @@ const AdminDashboard = () => {
   const handleDeleteAward = async (id) => {
     if (!window.confirm("Delete award?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/awards/${id}`, {
+      const res = await fetch(`${API_BASE}/api/awards/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -397,13 +358,6 @@ const AdminDashboard = () => {
       {/* Statistics counters */}
       <div className="admin-stats-grid">
         <div className="stat-card">
-          <div className="stat-icon"><FileText size={24} /></div>
-          <div className="stat-info">
-            <h4>Join Requests</h4>
-            <div className="stat-value">{applications.length}</div>
-          </div>
-        </div>
-        <div className="stat-card">
           <div className="stat-icon"><Megaphone size={24} /></div>
           <div className="stat-info">
             <h4>Announcements</h4>
@@ -428,9 +382,6 @@ const AdminDashboard = () => {
 
       {/* Tabs navigation bar */}
       <div className="admin-tabs">
-        <button className={`admin-tab-btn ${activeTab === 'applications' ? 'active' : ''}`} onClick={() => setActiveTab('applications')}>
-          Student Registrations ({applications.filter(a => a.status === 'Pending').length} Pending)
-        </button>
         <button className={`admin-tab-btn ${activeTab === 'announcements' ? 'active' : ''}`} onClick={() => setActiveTab('announcements')}>
           Announcements
         </button>
@@ -454,74 +405,7 @@ const AdminDashboard = () => {
           <p>Loading dashboard panels...</p>
         ) : (
           <>
-            {/* 1. STUDENT REGISTRATIONS PANEL */}
-            {activeTab === 'applications' && (
-              <div>
-                <div className="panel-header-actions">
-                  <h3>Membership Applications</h3>
-                </div>
-                
-                <div className="table-responsive">
-                  <table className="admin-table">
-                    <thead>
-                      <tr>
-                        <th>Name</th>
-                        <th>Class & Sec</th>
-                        <th>Email</th>
-                        <th>Mobile</th>
-                        <th>Sub Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {applications.length === 0 ? (
-                        <tr>
-                          <td colSpan="7" style={{ textAlign: 'center', padding: '30px' }}>No registrations received yet.</td>
-                        </tr>
-                      ) : (
-                        applications.map((app) => (
-                          <tr key={app._id}>
-                            <td><strong>{app.name}</strong></td>
-                            <td>{app.class} ({app.division})</td>
-                            <td>{app.email}</td>
-                            <td>{app.mobile}</td>
-                            <td>{new Date(app.createdAt).toLocaleDateString()}</td>
-                            <td>
-                              <span className={`badge badge-${app.status.toLowerCase()}`}>
-                                {app.status}
-                              </span>
-                            </td>
-                            <td>
-                              <div className="action-buttons">
-                                <button className="btn-icon" onClick={() => setSelectedApplication(app)} title="View Details">
-                                  <Eye size={16} />
-                                </button>
-                                {app.status === 'Pending' && (
-                                  <>
-                                    <button className="btn-icon approve" onClick={() => handleAppStatus(app._id, 'Approved')} title="Approve">
-                                      <Check size={16} />
-                                    </button>
-                                    <button className="btn-icon reject" onClick={() => handleAppStatus(app._id, 'Rejected')} title="Reject">
-                                      <X size={16} />
-                                    </button>
-                                  </>
-                                )}
-                                <button className="btn-icon delete" onClick={() => handleDeleteApplication(app._id)} title="Delete Record">
-                                  <Trash2 size={16} />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* 2. ANNOUNCEMENTS PANEL */}
+            {/* 1. ANNOUNCEMENTS PANEL */}
             {activeTab === 'announcements' && (
               <div>
                 <div className="panel-header-actions">
@@ -537,6 +421,7 @@ const AdminDashboard = () => {
                       <tr>
                         <th>Title</th>
                         <th>Content Preview</th>
+                        <th>Registration Link</th>
                         <th>Important</th>
                         <th>Post Date</th>
                         <th>Actions</th>
@@ -545,13 +430,20 @@ const AdminDashboard = () => {
                     <tbody>
                       {announcements.length === 0 ? (
                         <tr>
-                          <td colSpan="5" style={{ textAlign: 'center', padding: '30px' }}>No announcements. Click Add to create.</td>
+                          <td colSpan="6" style={{ textAlign: 'center', padding: '30px' }}>No announcements. Click Add to create.</td>
                         </tr>
                       ) : (
                         announcements.map((ann) => (
                           <tr key={ann._id}>
                             <td><strong>{ann.title}</strong></td>
-                            <td style={{ maxWidth: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ann.content}</td>
+                            <td style={{ maxWidth: '250px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ann.content}</td>
+                            <td>
+                              {ann.registrationLink ? (
+                                <a href={ann.registrationLink} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+                                  Link ↗
+                                </a>
+                              ) : 'None'}
+                            </td>
                             <td>{ann.isImportant ? '✅ Yes' : 'No'}</td>
                             <td>{new Date(ann.date).toLocaleDateString()}</td>
                             <td>
@@ -573,7 +465,7 @@ const AdminDashboard = () => {
               </div>
             )}
 
-            {/* 3. EVENTS PANEL */}
+            {/* 2. EVENTS PANEL */}
             {activeTab === 'events' && (
               <div>
                 <div className="panel-header-actions">
@@ -590,6 +482,7 @@ const AdminDashboard = () => {
                         <th>Image</th>
                         <th>Title</th>
                         <th>Location</th>
+                        <th>Registration Link</th>
                         <th>Event Date</th>
                         <th>Actions</th>
                       </tr>
@@ -597,18 +490,25 @@ const AdminDashboard = () => {
                     <tbody>
                       {events.length === 0 ? (
                         <tr>
-                          <td colSpan="5" style={{ textAlign: 'center', padding: '30px' }}>No events. Add a new one.</td>
+                          <td colSpan="6" style={{ textAlign: 'center', padding: '30px' }}>No events. Add a new one.</td>
                         </tr>
                       ) : (
                         events.map((ev) => (
                           <tr key={ev._id}>
                             <td>
                               {ev.image ? (
-                                <img src={`http://localhost:5000${ev.image}`} alt="" style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
+                                <img src={`${API_BASE}${ev.image}`} alt="" style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
                               ) : 'None'}
                             </td>
                             <td><strong>{ev.title}</strong></td>
                             <td>{ev.location}</td>
+                            <td>
+                              {ev.registrationLink ? (
+                                <a href={ev.registrationLink} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+                                  Link ↗
+                                </a>
+                              ) : 'None'}
+                            </td>
                             <td>{new Date(ev.date).toLocaleDateString()}</td>
                             <td>
                               <div className="action-buttons">
@@ -655,7 +555,7 @@ const AdminDashboard = () => {
                         gallery.map((gal) => (
                           <tr key={gal._id}>
                             <td>
-                              <img src={`http://localhost:5000${gal.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }} />
+                              <img src={`${API_BASE}${gal.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }} />
                             </td>
                             <td><strong>{gal.title}</strong></td>
                             <td>{gal.category}</td>
@@ -706,7 +606,7 @@ const AdminDashboard = () => {
                           <tr key={aw._id}>
                             <td>
                               {aw.image ? (
-                                <img src={`http://localhost:5000${aw.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }} />
+                                <img src={`${API_BASE}${aw.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }} />
                               ) : 'None'}
                             </td>
                             <td><strong>{aw.title}</strong></td>
@@ -759,7 +659,7 @@ const AdminDashboard = () => {
                           <tr key={member._id}>
                             <td>
                               {member.image ? (
-                                <img src={`http://localhost:5000${member.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '50%' }} />
+                                <img src={`${API_BASE}${member.image}`} alt="" style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '50%' }} />
                               ) : 'None'}
                             </td>
                             <td><strong>{member.name}</strong></td>
@@ -787,57 +687,7 @@ const AdminDashboard = () => {
         )}
       </div>
 
-      {/* A. APPLICATION DETAILS MODAL */}
-      {selectedApplication && (
-        <div className="admin-modal animate-fade-in" onClick={() => setSelectedApplication(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>Registration Details</h3>
-              <button className="modal-close-btn" onClick={() => setSelectedApplication(null)}><X /></button>
-            </div>
-            
-            <div className="detail-grid">
-              <div className="detail-item"><span className="detail-label">Name</span><span className="detail-value">{selectedApplication.name}</span></div>
-              <div className="detail-item"><span className="detail-label">Father's Name</span><span className="detail-value">{selectedApplication.fathersName}</span></div>
-              <div className="detail-item"><span className="detail-label">Class</span><span className="detail-value">{selectedApplication.class}</span></div>
-              <div className="detail-item"><span className="detail-label">Division</span><span className="detail-value">{selectedApplication.division}</span></div>
-              <div className="detail-item"><span className="detail-label">Year of Study</span><span className="detail-value">{selectedApplication.year}</span></div>
-              <div className="detail-item"><span className="detail-label">Gender</span><span className="detail-value">{selectedApplication.gender}</span></div>
-              <div className="detail-item"><span className="detail-label">Starting Year</span><span className="detail-value">{selectedApplication.startingYear}</span></div>
-              <div className="detail-item"><span className="detail-label">Graduation Year</span><span className="detail-value">{selectedApplication.graduationYear}</span></div>
-              <div className="detail-item"><span className="detail-label">DOB</span><span className="detail-value">{new Date(selectedApplication.dob).toLocaleDateString()}</span></div>
-              <div className="detail-item"><span className="detail-label">Age</span><span className="detail-value">{selectedApplication.age} years</span></div>
-              <div className="detail-item"><span className="detail-label">Mobile</span><span className="detail-value">{selectedApplication.mobile}</span></div>
-              <div className="detail-item"><span className="detail-label">Email</span><span className="detail-value">{selectedApplication.email}</span></div>
-              <div className="detail-item span-2"><span className="detail-label">Address</span><span className="detail-value">{selectedApplication.address}, PIN {selectedApplication.pin}, {selectedApplication.state}, {selectedApplication.country}</span></div>
-              <div className="detail-item"><span className="detail-label">Status</span><span className="detail-value">{selectedApplication.status}</span></div>
-            </div>
-
-            <div className="document-previews">
-              <div className="doc-box">
-                <p>Passport Photo</p>
-                <img src={`http://localhost:5000${selectedApplication.photo}`} className="doc-preview-img" alt="Student photo" />
-              </div>
-              <div className="doc-box">
-                <p>Digital Signature</p>
-                <img src={`http://localhost:5000${selectedApplication.signature}`} className="doc-preview-img" alt="Signature slip" />
-              </div>
-            </div>
-
-            <div className="modal-footer">
-              {selectedApplication.status === 'Pending' && (
-                <>
-                  <button className="btn btn-accent" style={{ background: 'var(--color-success)', color: 'white' }} onClick={() => handleAppStatus(selectedApplication._id, 'Approved')}>Approve</button>
-                  <button className="btn btn-outline" style={{ color: 'var(--color-error)', borderColor: 'var(--color-error)' }} onClick={() => handleAppStatus(selectedApplication._id, 'Rejected')}>Reject</button>
-                </>
-              )}
-              <button className="btn btn-outline" onClick={() => setSelectedApplication(null)}>Close</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* B. ANNOUNCEMENT FORM MODAL */}
+      {/* A. ANNOUNCEMENT FORM MODAL */}
       {announcementModal.isOpen && (
         <div className="admin-modal animate-fade-in" onClick={() => setAnnouncementModal({ isOpen: false, editId: null })}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -866,6 +716,15 @@ const AdminDashboard = () => {
                   rows="4" 
                   placeholder="Enter main notice content message details"
                 ></textarea>
+              </div>
+              <div className="form-group">
+                <label>Registration / External Link (Optional)</label>
+                <input 
+                  type="url" 
+                  value={annForm.registrationLink} 
+                  onChange={(e) => setAnnForm({...annForm, registrationLink: e.target.value})} 
+                  placeholder="https://example.com/registration"
+                />
               </div>
               <div className="form-group" style={{ flexDirection: 'row', alignItems: 'center', gap: '10px' }}>
                 <input 
@@ -923,6 +782,15 @@ const AdminDashboard = () => {
                   onChange={(e) => setEventForm({...eventForm, location: e.target.value})} 
                   required 
                   placeholder="e.g. Seminar Hall, CAD Lab"
+                />
+              </div>
+              <div className="form-group">
+                <label>Registration Link (Optional)</label>
+                <input 
+                  type="url" 
+                  value={eventForm.registrationLink} 
+                  onChange={(e) => setEventForm({...eventForm, registrationLink: e.target.value})} 
+                  placeholder="https://example.com/event-registration"
                 />
               </div>
               <div className="form-group">

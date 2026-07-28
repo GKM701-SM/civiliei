@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import '../styles/Pages.css';
+import API_BASE from '../config/api';
 
 const DEFAULT_GALLERY = [
   {
@@ -42,7 +43,7 @@ const Gallery = () => {
   useEffect(() => {
     const fetchGallery = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/gallery');
+        const res = await fetch(`${API_BASE}/api/gallery`);
         const data = await res.json();
         
         if (data && data.length > 0) {
@@ -113,7 +114,7 @@ const Gallery = () => {
         ) : (
           <div className="gallery-grid">
             {filteredItems.map((item) => {
-              const imageSrc = item.image.startsWith('http') ? item.image : `http://localhost:5000${item.image}`;
+              const imageSrc = item.image.startsWith('http') ? item.image : `${API_BASE}${item.image}`;
               return (
                 <div 
                   key={item._id} 
@@ -140,7 +141,7 @@ const Gallery = () => {
               <X size={30} />
             </button>
             <img 
-              src={activeImage.image.startsWith('http') ? activeImage.image : `http://localhost:5000${activeImage.image}`} 
+              src={activeImage.image.startsWith('http') ? activeImage.image : `${API_BASE}${activeImage.image}`} 
               alt={activeImage.title} 
               className="lightbox-img" 
             />

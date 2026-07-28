@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, User, AlertCircle } from 'lucide-react';
 import '../styles/Admin.css';
+import API_BASE from '../config/api';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('');
@@ -24,7 +25,7 @@ const AdminLogin = () => {
     setError('');
 
     try {
-      const res = await fetch('http://localhost:5000/api/auth/login', {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
