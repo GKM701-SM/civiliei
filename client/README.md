@@ -1,16 +1,18 @@
-# React + Vite
+# IE(I) Student Chapter Portal — Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the Institution of Engineers (India) Student Chapter public website and admin portal.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Run these commands from the `client/` directory:
 
-## React Compiler
+- `npm run dev` — Start the Vite development server (`http://localhost:5173`)
+- `npm run build` — Build the production bundle into `dist/`
+- `npm run preview` — Preview the production build locally
+- `npm run lint` — Run ESLint across the project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## API Configuration
 
-## Expanding the ESLint configuration
+`src/config/api.js` reads `import.meta.env.VITE_API_URL` and falls back to `http://localhost:5000` if unset.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+For production deployments (e.g., Vercel or Netlify), set `VITE_API_URL` in `.env.production` or your hosting provider's environment settings.

@@ -1,10 +1,9 @@
-# Root .gitignore for IE(I) MERN Portal
+# Root .gitignore for IE(I) Portal
 
 # Dependencies
 node_modules/
 
 # Environment variables — NEVER commit these
-server/.env
 client/.env
 client/.env.local
 client/.env.production.local
@@ -12,10 +11,6 @@ client/.env.production.local
 # Build output
 client/dist/
 client/dist-ssr/
-
-# Uploaded files (server-side, ephemeral on Render)
-server/uploads/*
-!server/uploads/.gitkeep
 
 # Logs
 *.log
