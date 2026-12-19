@@ -19,9 +19,7 @@ civil wi/
 │   ├── package.json
 │   └── vite.config.js
 │
-├── logo.jfif                # Original club logo
-├── raw_reqiurement.txt      # Original project requirements
-└── README.md                # This file
+├── README.md                # This file
 ```
 
 ---
