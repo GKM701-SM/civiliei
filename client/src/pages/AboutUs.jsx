@@ -40,9 +40,7 @@ const AboutUs = () => {
               </div>
               <h3>Our Vision</h3>
               <p>
-                To build a stellar student ecosystem that inspires technical curiosity, fosters innovative
-                research, and molds ethical, competent professionals committed to serving society through state-of-the-art
-                engineered solutions.
+                "To be recognized as a Centre of Excellence in Civil Engineering Education, Research and Consultancy, contributing to Sustainable Development and growth of the Nation."
               </p>
             </div>
 
@@ -53,9 +51,9 @@ const AboutUs = () => {
               </div>
               <h3>Our Mission</h3>
               <p>
-                1. To organize advanced technological events, guest lectures, and coding/hardware workshops.<br />
-                2. To promote industry-academia integration by facilitating internships and industrial visits.<br />
-                3. To encourage team-based collaborative development and research in emerging engineering disciplines.
+                1. ​"To impart high quality education in Civil Engineering, inculcating professional, managerial and leadership skills to meet the changing and challenging needs of the society." <br />
+                2. ​"To provide excellent learning inputs, through appropriate pedagogical practices, for successful career and scholarly endeavours." <br />
+                3. "To foster social commitment and professional ethics through planned curricular and extracurricular activities, for sustainable development."
               </p>
             </div>
           </div>
